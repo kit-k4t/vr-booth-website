@@ -1401,3 +1401,14 @@ body.staff .staff-only {
         font-size: 0.85rem;
     }
 }
+
+.queue-list-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.queue-controls {
+    margin-top: auto;
+    padding-top: 1rem;
+}
