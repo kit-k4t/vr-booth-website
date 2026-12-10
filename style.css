@@ -1462,3 +1462,6 @@ section[id]::after { bottom: -2px; right: -2px; top: auto; left: auto; border-wi
 .orb { opacity: 0.18; }
 .orb-3 { opacity: 0.1; }
 footer { background: linear-gradient(transparent, rgba(139, 92, 246, 0.07)); }
+
+.queue-list-card { display: flex; flex-direction: column; }
+.queue-controls { margin-top: auto; padding-top: 1rem; }
