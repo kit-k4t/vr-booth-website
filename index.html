@@ -14,6 +14,11 @@
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
 
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
     <div class="announcement-bar">
         <div class="announcement-content">
             <span class="announcement-text">3 DAYS ONLY &mdash; September 9-11, 2026</span>
@@ -35,10 +40,13 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-content">
-            <div class="badge">PLAY • EXPLORE • EXPERIENCE</div>
-            <h1>Step Into Another <span>Reality</span></h1>
-            <p>Put on the headset, pick a game, and see what VR is all about!</p>
+        <!-- Interactive 3D scene -->
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-vignette"></div>
+
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
         </div>
     </section>
 
@@ -50,7 +58,7 @@
         </div>
 
         <div class="games-grid">
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-beat-saber" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Release%20Trailer%20Beat%20Saber%20-%20Beat%20Saber%20Official%20(1080p).mp4#t=5" type="video/mp4">
@@ -68,7 +76,7 @@
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-fnaf-sl" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Five%20Nights%20at%20Freddy's%20Sister%20Location%20VR%20-%20Launch%20Trailer%20-%20Yu%20Ro%20(1080p).mp4#t=55" type="video/mp4">
@@ -80,14 +88,14 @@
                     </div>
                 </div>
                 <div class="game-info">
-                    <span class="game-tag" style="background: rgba(184, 41, 221, 0.1); color: var(--accent-purple);">Horror / Survival</span>
+                    <span class="game-tag tag-blue">Horror / Survival</span>
                     <h3>FNAF Sister Location VR</h3>
                     <span class="game-badge-long">30 Min+ Pass Only</span>
                     <p>Survive the night at Circus Baby's Entertainment and Rental. Creepy animatronics, tight corridors, and jump scares around every corner.</p>
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-fnaf-ucn" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Ultimate%20Custom%20Night%20VR%20-%20Launch%20Trailer(720P_60FPS).mp4#t=5" type="video/mp4">
@@ -99,13 +107,13 @@
                     </div>
                 </div>
                 <div class="game-info">
-                    <span class="game-tag" style="background: rgba(255, 0, 110, 0.1); color: var(--accent-pink);">Horror / Strategy</span>
+                    <span class="game-tag tag-deep">Horror / Strategy</span>
                     <h3>FNAF Ultimate Custom Night VR</h3>
                     <p>Customize your own nightmare. Pick which animatronics hunt you and set their difficulty. How many nights can you survive?</p>
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-until-you-fall" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Until%20You%20Fall%20-%20Launch%20Trailer%20PS%20VR%20-%20PlayStation%20(1080p).mp4#t=5" type="video/mp4">
@@ -124,7 +132,7 @@
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-space-pirate" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Space%20Pirate%20Trainer%20-%20Official%20Trailer%20-%20I-Illusions%20(720p).mp4#t=1" type="video/mp4">
@@ -136,13 +144,13 @@
                     </div>
                 </div>
                 <div class="game-info">
-                    <span class="game-tag" style="background: rgba(184, 41, 221, 0.1); color: var(--accent-purple);">Action / Arcade</span>
+                    <span class="game-tag tag-blue">Action / Arcade</span>
                     <h3>Space Pirate Trainer</h3>
                     <p>Classic VR wave shooter. Dual pistols, shields, and dodge mechanics as you fight off waves of droids in a space station arena.</p>
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-propagation" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Propagation%20VR%20-%20Trailer%20-%20WanadevStudio%20(720p,%20h264).mp4#t=5" type="video/mp4">
@@ -154,14 +162,14 @@
                     </div>
                 </div>
                 <div class="game-info">
-                    <span class="game-tag" style="background: rgba(255, 0, 110, 0.1); color: var(--accent-pink);">Horror / Survival</span>
+                    <span class="game-tag tag-deep">Horror / Survival</span>
                     <h3>Propagation VR</h3>
                     <span class="game-badge-long">30 Min+ Pass Only</span>
                     <p>Zombie apocalypse survival. Barricade yourself in, manage limited ammo, and hold off waves of undead clawing at the doors.</p>
                 </div>
             </div>
 
-            <div class="game-card reveal">
+            <div class="game-card reveal" data-tilt>
                 <div class="game-media">
                     <video id="vid-crisis-brigade" loop playsinline preload="metadata">
                         <source src="https://mzhbxzlzrohtpuxmfofa.supabase.co/storage/v1/object/public/videos/Crisis%20Brigade%202%20Reloaded%20Launch%20Trailer%20_%20VIVEPORT.mp4#t=1" type="video/mp4">
@@ -205,7 +213,7 @@
                             <td><span class="price-tag">&#8369;20</span></td>
                         </tr>
                         <tr>
-                            <td><strong>1 Round / Try (Special Experience for Timed Games)</strong><br><small style="color: var(--text-secondary);">Get to experience our special selection</small></td>
+                            <td><strong>1 Round / Try (Special Experience)</strong><br><small style="color: var(--text-secondary);">Get to experience our special selection</small></td>
                             <td>1 Round</td>
                             <td><span class="price-tag">&#8369;45</span></td>
                         </tr>
@@ -238,7 +246,6 @@
             </div>
         </div>
     </section>
-
 
     <section id="leaderboard">
         <div class="section-header reveal">
@@ -308,7 +315,7 @@
             <div class="leaderboard-card reveal space-pirate-leaderboard">
                 <div class="leaderboard-header">
                     <h3>Space Pirate Trainer</h3>
-                    <span class="leaderboard-tag" style="background: rgba(184, 41, 221, 0.1); color: var(--accent-purple);">Action / Arcade</span>
+                    <span class="leaderboard-tag tag-blue">Action / Arcade</span>
                 </div>
                 <table class="leaderboard-table">
                     <thead>
@@ -349,7 +356,6 @@
             </div>
         </div>
     </section>
-
 
     <section id="queue" class="queue-section">
         <div class="section-header reveal">
@@ -436,8 +442,8 @@
         </div>
         <div style="max-width: 600px; margin: 0 auto; text-align: center;" class="reveal">
             <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8;">
-                This booth offers a selection of virtual reality games for visitors to try on campus! 
-                It provides a setup for experiencing VR hardware firsthand and observing how gameplay 
+                This booth offers a selection of virtual reality games for visitors to try on campus!
+                It provides a setup for experiencing VR hardware firsthand and observing how gameplay
                 differs from playing on a standard screen.
             </p>
             <div style="margin-top: 2rem; padding: 1.5rem; background: var(--glass); border: 1px solid var(--border); border-radius: 16px;">
@@ -452,11 +458,8 @@
         <p class="uni-name">Iloilo Science and Technology University</p>
     </footer>
 
-    <p class="kitkat-ticker">
-        <span>uwu <3</span>
-    </p>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
