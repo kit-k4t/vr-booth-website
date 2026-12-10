@@ -871,72 +871,26 @@ async function completeAndCallNext() {
         .eq('id', queueCache[0].id);
 }
 
-const staffBtn = document.getElementById('staffBtn');
-const staffLogin = document.getElementById('staffLogin');
-const staffLogout = document.getElementById('staffLogout');
-
-staffBtn?.addEventListener('click', () => {
-    staffLogin.style.display =
-        staffLogin.style.display === 'none'
-            ? 'flex'
-            : 'none';
-});
-
-document.getElementById('staffLoginBtn')?.addEventListener(
-    'click',
-    async () => {
-        if (!supabaseClient) return;
-
-        const email =
-            document.getElementById('staffEmail').value.trim();
-
-        const password =
-            document.getElementById('staffPassword').value;
-
-        const { error } =
-            await supabaseClient.auth.signInWithPassword({
-                email,
-                password
-            });
-
-        if (error) {
-            alert('Login failed: ' + error.message);
-        }
-    }
-);
-
-staffLogout?.addEventListener('click', async () => {
+async function checkStaffDevice() {
     if (!supabaseClient) return;
+    let { data: { session } } = await supabaseClient.auth.getSession();
 
-    await supabaseClient.auth.signOut();
-});
+    if (!session && location.hash === '#staff-setup') {
+        const { data, error } = await supabaseClient.auth.signInAnonymously();
+        if (error) return alert(error.message);
+        session = data.session;
+        prompt('Copy this ID and add it to staff_devices:', session.user.id);
+    }
+    if (!session) return;
 
-if (supabaseClient) {
-    supabaseClient.auth.onAuthStateChange(
-        (event, session) => {
-            const isStaff = !!session;
+    const { data } = await supabaseClient
+        .from('staff_devices')
+        .select('user_id')
+        .eq('user_id', session.user.id);
 
-            document.body.classList.toggle(
-                'staff',
-                isStaff
-            );
-
-            if (staffBtn) {
-                staffBtn.style.display =
-                    isStaff ? 'none' : '';
-            }
-
-            if (staffLogout) {
-                staffLogout.style.display =
-                    isStaff ? '' : 'none';
-            }
-
-            if (isStaff && staffLogin) {
-                staffLogin.style.display = 'none';
-            }
-        }
-    );
+    document.body.classList.toggle('staff', !!(data && data.length));
 }
+checkStaffDevice();
 
 document.getElementById('completeBtn')
     ?.addEventListener(
